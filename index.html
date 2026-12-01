@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SurWatt desarrolla turbinas eólicas verticales para aprovechar la energía del viento en entornos urbanos y residenciales.">
+  <meta name="theme-color" content="#101b2a">
+  <title>SurWatt | Energía renovable</title>
+  <style>
+    :root{
+      --turquesa:#5FBEC7; --lavanda:#AB96DD; --azul:#5E6094; --gris:#798F9B;
+      --ink:#142335; --muted:#637487; --paper:#f5f8fb; --white:#fff;
+      --line:#e3eaf0; --night:#101b2a; --night2:#18283b;
+      --shadow:0 18px 50px rgba(19,39,58,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(16,27,42,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;color:white;font-weight:850;letter-spacing:.04em;font-size:1.35rem}
+    .brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--turquesa),var(--lavanda));display:grid;place-items:center}
+    .brand-mark svg{width:27px;height:27px}
+    .brand .sur{color:var(--azul)} .brand .watt{color:var(--gris)}
+    .links{display:flex;gap:25px;align-items:center;color:#d7e1eb;font-size:.91rem}
+    .links a:hover{color:var(--turquesa)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 20px;font-weight:750;transition:.2s}
+    .nav-cta{background:var(--turquesa);color:#102332}
+    .btn.primary{background:var(--turquesa);color:#102332;box-shadow:0 8px 24px rgba(95,190,199,.25)}
+    .btn.ghost{border:1px solid rgba(255,255,255,.32);color:white}
+    .btn:hover,.nav-cta:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .hero{background:radial-gradient(circle at 78% 38%,rgba(171,150,221,.22),transparent 28%),radial-gradient(circle at 8% 90%,rgba(95,190,199,.18),transparent 32%),linear-gradient(120deg,var(--night),var(--night2));color:white;overflow:hidden}
+    .hero-grid{min-height:620px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:38px;padding-top:65px;padding-bottom:70px}
+    .eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--turquesa);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em}
+    .eyebrow:before{content:"";width:28px;height:2px;background:var(--turquesa)}
+    h1{font-size:clamp(2.7rem,5.4vw,5.1rem);line-height:1.02;letter-spacing:-.055em;margin:22px 0}
+    h1 span{background:linear-gradient(90deg,var(--turquesa),var(--lavanda));background-clip:text;color:transparent}
+    .hero p{font-size:1.12rem;color:#c3d0dd;max-width:590px;margin:0 0 30px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap}
+    .visual{position:relative;min-height:430px;display:grid;place-items:center}
+    .visual:before{content:"";position:absolute;width:min(430px,90%);aspect-ratio:1;border-radius:50%;border:1px solid rgba(95,190,199,.28);box-shadow:0 0 0 34px rgba(95,190,199,.035),0 0 0 70px rgba(171,150,221,.035)}
+    .turbine{position:relative;width:min(390px,90%);filter:drop-shadow(0 25px 35px rgba(0,0,0,.28))}
+    .float-note{position:absolute;right:0;bottom:40px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);backdrop-filter:blur(12px);padding:14px 18px;border-radius:16px;color:#e8f1f7;font-size:.88rem}
+    .stats{background:white;border-bottom:1px solid var(--line)}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:26px 0}
+    .stat{padding:5px 22px;border-right:1px solid var(--line)}
+    .stat:last-child{border:0}
+    .stat strong{display:block;font-size:1.65rem;letter-spacing:-.04em;color:var(--azul)}
+    .stat span{font-size:.84rem;color:var(--muted)}
+    section{padding:94px 0}
+    .section-head{max-width:720px;margin-bottom:42px}
+    .kicker{color:#647b8c;text-transform:uppercase;letter-spacing:.15em;font-size:.75rem;font-weight:850}
+    h2{font-size:clamp(2rem,3.4vw,3.15rem);line-height:1.12;letter-spacing:-.045em;margin:10px 0 15px}
+    .lead{color:var(--muted);font-size:1.06rem;margin:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .about-panel{background:linear-gradient(145deg,#e8f7f8,#f1eefb);border-radius:28px;padding:35px;min-height:320px;display:flex;flex-direction:column;justify-content:space-between}
+    .about-panel .big{font-size:3.5rem;line-height:1;color:var(--azul);font-weight:850;letter-spacing:-.07em}
+    .about-panel p{max-width:400px;color:#4f6474}
+    .pill-row{display:flex;gap:9px;flex-wrap:wrap}
+    .pill{padding:7px 12px;border-radius:999px;background:white;color:#536879;font-size:.8rem;font-weight:700}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border:1px solid var(--line);border-radius:22px;padding:27px;box-shadow:0 8px 28px rgba(25,47,67,.035)}
+    .card .icon{width:43px;height:43px;border-radius:13px;background:#e8f7f8;color:#347e88;display:grid;place-items:center;font-size:1.25rem;margin-bottom:18px}
+    .card:nth-child(2) .icon{background:#f0ebfa;color:#7763a8}
+    .card:nth-child(3) .icon{background:#edf0f5;color:#5E6094}
+    .card h3{margin:0 0 8px;font-size:1.12rem}
+    .card p{margin:0;color:var(--muted);font-size:.94rem}
+    .product{background:#101b2a;color:white;position:relative;overflow:hidden}
+    .product:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(95,190,199,.16);right:-170px;top:10px;box-shadow:0 0 0 45px rgba(95,190,199,.025),0 0 0 95px rgba(171,150,221,.025)}
+    .product-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .product .lead{color:#b8c8d6}
+    .product-visual{background:linear-gradient(145deg,rgba(95,190,199,.13),rgba(171,150,221,.14));border:1px solid rgba(255,255,255,.12);border-radius:28px;min-height:420px;display:grid;place-items:center;padding:22px}
+    .product-visual svg{width:min(100%,390px)}
+    .specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0}
+    .spec{border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:14px 16px;background:rgba(255,255,255,.045)}
+    .spec strong{display:block;font-size:1.3rem;color:var(--turquesa)}
+    .spec span{font-size:.8rem;color:#b8c8d6}
+    .product-note{font-size:.83rem;color:#9eb0bf}
+    .values{background:white}
+    .values .card{box-shadow:none}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:stretch}
+    .contact-info{background:linear-gradient(145deg,#e8f7f8,#f0ecfa);border-radius:25px;padding:34px}
+    .contact-info h3{font-size:1.5rem;margin:0 0 20px}
+    .contact-line{display:flex;gap:13px;margin:18px 0;color:#42586a}
+    .contact-line b{display:block;color:var(--ink);font-size:.88rem}
+    .map{border:0;width:100%;height:100%;min-height:360px;border-radius:25px;background:#e7edf2}
+    .social{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .social a{background:white;padding:10px 15px;border-radius:999px;font-size:.86rem;font-weight:750;color:#536879}
+    footer{background:#0b1420;color:#9eafbd;padding:30px 0}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;font-size:.85rem}
+    .footer-brand{color:white;font-weight:850;letter-spacing:.04em}
+    @media(max-width:850px){
+      .links{display:none}.hero-grid,.about-grid,.product-grid,.contact-grid{grid-template-columns:1fr}
+      .hero-grid{padding-top:65px}.visual{min-height:350px}.stats-grid{grid-template-columns:repeat(2,1fr);gap:18px}
+      .stat:nth-child(2){border:0}.stat{padding:5px 12px}.cards{grid-template-columns:1fr}
+      section{padding:70px 0}.product-visual{min-height:330px}
+    }
+    @media(max-width:480px){.wrap{width:min(100% - 30px,1160px)}nav{height:68px}.nav-cta{padding:10px 14px;font-size:.82rem}.hero-grid{min-height:auto}.visual{min-height:290px}.float-note{right:0;bottom:12px}.stats-grid{padding:18px 0}.stat strong{font-size:1.35rem}.specs{gap:8px}.spec{padding:12px}.contact-info{padding:25px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="SurWatt, inicio">
+        <span class="brand-mark">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5v37M24 20 10 11M24 20l14-9M24 29 10 38M24 29l14 9" stroke="#142335" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="#142335"/></svg>
+        </span>
+        <span><span class="sur">SUR</span><span class="watt">WATT</span></span>
+      </a>
+      <div class="links">
+        <a href="#empresa">La empresa</a><a href="#producto">Producto</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a>
+      </div>
+      <a class="nav-cta" href="#contacto">Contactanos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Energía renovable · Tecnología argentina</div>
+        <h1>El viento como energía para <span>un futuro mejor.</span></h1>
+        <p>Diseñamos y desarrollamos turbinas eólicas de eje vertical para aprovechar el viento y acercar soluciones energéticas sustentables a entornos residenciales y urbanos.</p>
+        <div class="actions">
+          <a class="btn primary" href="#producto">Conocé nuestro producto</a>
+          <a class="btn ghost" href="#contacto">Hablemos</a>
+        </div>
+      </div>
+      <div class="visual" aria-label="Ilustración de turbina eólica vertical">
+        <svg class="turbine" viewBox="0 0 420 470" fill="none" role="img" aria-label="Turbina eólica Darrieus H-Rotor de tres palas">
+          <defs><linearGradient id="bladeA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5FBEC7"/><stop offset="1" stop-color="#AB96DD"/></linearGradient><linearGradient id="baseA" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5FBEC7"/><stop offset="1" stop-color="#798F9B"/></linearGradient></defs>
+          <ellipse cx="210" cy="424" rx="145" ry="18" fill="#5FBEC7" opacity=".12"/>
+          <path d="M210 70V405" stroke="#DCEAF1" stroke-width="8" stroke-linecap="round"/>
+          <path d="M210 85 98 120 98 300 210 335M210 85l112 35v180l-112 35" stroke="#798F9B" stroke-width="5" opacity=".8"/>
+          <path d="M125 76Q111 207 125 338L151 345Q164 207 151 69Z" fill="url(#bladeA)" stroke="#D8EAF0" stroke-width="2"/>
+          <path d="M269 69Q256 207 269 345L295 338Q309 207 295 76Z" fill="url(#bladeA)" stroke="#D8EAF0" stroke-width="2"/>
+          <path d="M194 51Q183 207 194 363L226 363Q237 207 226 51Z" fill="#5FBEC7" opacity=".18" stroke="#D8EAF0" stroke-width="2"/>
+          <path d="M210 105 138 94M210 105l72-11M210 306l-72 11M210 306l72 11" stroke="#DCEAF1" stroke-width="7" stroke-linecap="round"/>
+          <path d="M210 405 155 448M210 405 265 448M210 405V451" stroke="url(#baseA)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M139 451H281" stroke="#DCEAF1" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="210" cy="105" r="12" fill="#AB96DD"/><circle cx="210" cy="306" r="12" fill="#5FBEC7"/>
+        </svg>
+        <div class="float-note">Diseño de eje vertical<br><strong>Captación desde distintas direcciones</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><strong>3</strong><span>Palas verticales</span></div>
+      <div class="stat"><strong>4 m</strong><span>Altura total nominal</span></div>
+      <div class="stat"><strong>6 m²</strong><span>Superficie de barrido</span></div>
+      <div class="stat"><strong>H-Rotor</strong><span>Modelo de turbina</span></div>
+    </div>
+  </div>
+
+  <section id="empresa">
+    <div class="wrap about-grid">
+      <div>
+        <div class="kicker">Quiénes somos</div>
+        <h2>Una propuesta argentina para aprovechar la energía del viento.</h2>
+        <p class="lead">SurWatt es un emprendimiento argentino orientado al desarrollo de soluciones energéticas innovadoras y sustentables. Nuestro proyecto se centra en el diseño y la fabricación de turbinas eólicas verticales capaces de aprovechar la energía del viento de manera eficiente, segura y adaptable a distintos entornos.</p>
+        <p class="lead" style="margin-top:16px">Buscamos responder a la creciente demanda de energías renovables mediante una alternativa tecnológica accesible, contribuyendo a diversificar la matriz energética y reducir el impacto ambiental.</p>
+      </div>
+      <div class="about-panel">
+        <div>
+          <div class="big">SurWatt</div>
+          <p>Diseño, desarrollo, fabricación, comercialización, instalación y mantenimiento de turbinas eólicas verticales, junto con asesoramiento técnico para su implementación.</p>
+        </div>
+        <div class="pill-row"><span class="pill">Innovación</span><span class="pill">Energía eólica</span><span class="pill">Producción local</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values" id="identidad">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Nuestra identidad</div>
+        <h2>Lo que nos impulsa.</h2>
+        <p class="lead">Trabajamos con una visión de desarrollo tecnológico que combina accesibilidad, calidad y compromiso ambiental.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="icon">✦</div><h3>Misión</h3><p>Desarrollar soluciones innovadoras de generación eólica eficientes, confiables y accesibles que se adapten a diferentes necesidades y entornos, contribuyendo a diversificar las fuentes energéticas y reducir el impacto ambiental.</p></article>
+        <article class="card"><div class="icon">↗</div><h3>Visión</h3><p>Convertirnos en una empresa referente en el desarrollo de tecnología eólica, impulsando un futuro basado en energías renovables.</p></article>
+        <article class="card"><div class="icon">◎</div><h3>Valores</h3><p>Tecnología accesible, calidad, mejora continua, beneficios para las personas y el ambiente, y compromiso con la producción local.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="product" id="producto">
+    <div class="wrap product-grid">
+      <div>
+        <div class="kicker" style="color:#5FBEC7">Nuestro producto</div>
+        <h2>Turbina eólica vertical Darrieus H-Rotor.</h2>
+        <p class="lead">El diseño de SurWatt utiliza tres palas rectas dispuestas verticalmente y conectadas al eje principal mediante brazos radiales. Esta configuración puede recibir viento desde distintas direcciones sin requerir un mecanismo de orientación.</p>
+        <div class="specs">
+          <div class="spec"><strong>3</strong><span>Palas de fibra de vidrio</span></div>
+          <div class="spec"><strong>2 m</strong><span>Altura de cada pala</span></div>
+          <div class="spec"><strong>3 m</strong><span>Diámetro nominal del rotor</span></div>
+          <div class="spec"><strong>NACA 0018</strong><span>Perfil aerodinámico</span></div>
+        </div>
+        <p class="product-note">Las dimensiones corresponden al diseño nominal del proyecto. La instalación requiere una evaluación previa del recurso eólico y de la resistencia estructural del techo.</p>
+      </div>
+      <div class="product-visual">
+        <svg viewBox="0 0 400 420" fill="none" role="img" aria-label="Esquema técnico simplificado de rotor Darrieus H-Rotor">
+          <defs><linearGradient id="pblade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5FBEC7"/><stop offset="1" stop-color="#AB96DD"/></linearGradient></defs>
+          <path d="M200 35V360" stroke="#E8F1F7" stroke-width="7" stroke-linecap="round"/>
+          <path d="M104 62Q92 204 104 346L130 350Q142 204 130 58Z" fill="url(#pblade)"/>
+          <path d="M270 58Q258 204 270 350L296 346Q308 204 296 62Z" fill="url(#pblade)"/>
+          <path d="M184 50Q174 204 184 358H216Q226 204 216 50Z" fill="#798F9B" opacity=".3" stroke="#DCEAF1"/>
+          <path d="M200 98 117 85M200 98l83-13M200 300l-83 13M200 300l83 13" stroke="#E8F1F7" stroke-width="7" stroke-linecap="round"/>
+          <path d="M200 360 150 402M200 360l50 42M200 360v42" stroke="#798F9B" stroke-width="8" stroke-linecap="round"/>
+          <path d="M135 404H265" stroke="#E8F1F7" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="200" cy="98" r="11" fill="#AB96DD"/><circle cx="200" cy="300" r="11" fill="#5FBEC7"/>
+          <path d="M70 60H38M70 350H38M38 60V350" stroke="#5FBEC7" stroke-width="2" stroke-dasharray="5 5"/>
+          <text x="20" y="210" fill="#DCEAF1" font-size="13" transform="rotate(-90 20 210)">2 m de pala</text>
+          <path d="M104 28H296M104 22V34M296 22V34" stroke="#AB96DD" stroke-width="2"/>
+          <text x="200" y="18" text-anchor="middle" fill="#DCEAF1" font-size="13">3 m de diámetro</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Qué hacemos</div>
+        <h2>Soluciones y acompañamiento técnico.</h2>
+        <p class="lead">Acompañamos el proyecto desde el desarrollo del equipo hasta su implementación y seguimiento.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="icon">⚙</div><h3>Diseño y fabricación</h3><p>Desarrollo de turbinas eólicas verticales y sus componentes mecánicos y eléctricos.</p></article>
+        <article class="card"><div class="icon">⌂</div><h3>Instalación</h3><p>Planificación del montaje y adaptación del soporte a las características del lugar, previa evaluación técnica.</p></article>
+        <article class="card"><div class="icon">↻</div><h3>Mantenimiento y asesoramiento</h3><p>Orientación técnica para el uso, cuidado e implementación de sistemas de generación eólica.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" style="background:white">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Contacto</div>
+        <h2>Conectemos.</h2>
+        <p class="lead">¿Querés conocer más sobre SurWatt o consultar por nuestras soluciones? Escribinos por nuestros canales oficiales.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Estamos en Morón.</h3>
+          <div class="contact-line"><span>⌖</span><div><b>Ubicación</b>Monteagudo al 200, Morón, Buenos Aires, Argentina</div></div>
+          <div class="contact-line"><span>✉</span><div><b>Correo electrónico</b><a href="mailto:surwattarg@gmail.com">surwattarg@gmail.com</a></div></div>
+          <div class="contact-line"><span>☏</span><div><b>Teléfono / WhatsApp</b><a href="https://wa.me/5491126228956" target="_blank" rel="noopener">+54 9 11 2622-8956</a></div></div>
+          <div class="social">
+            <a href="https://www.instagram.com/surwatt.ar/" target="_blank" rel="noopener">Instagram ↗</a>
+            <a href="https://www.facebook.com/search/top?q=SurWatt%20Arg" target="_blank" rel="noopener">Facebook: SurWatt Arg ↗</a>
+            <a href="mailto:surwattarg@gmail.com">Enviar correo ↗</a>
+          </div>
+        </div>
+        <iframe class="map" title="Mapa de ubicación de SurWatt en Monteagudo 200, Morón" loading="lazy" src="https://maps.google.com/maps?q=Monteagudo%20200%2C%20Mor%C3%B3n%2C%20Buenos%20Aires%2C%20Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <div><span class="footer-brand">SURWATT</span> · Energía renovable</div>
+    <div>Morón, Buenos Aires, Argentina</div>
+    <div>© <span id="year"></span> SurWatt. Todos los derechos reservados.</div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
